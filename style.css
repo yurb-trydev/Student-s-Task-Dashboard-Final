@@ -1,0 +1,270 @@
+:root {
+  --primary: #a5b4fc;
+  --secondary: #93c5fd;
+  --accent: #fde68a;
+  --bg-color: linear-gradient(135deg, #a5b4fc, #93c5fd);
+  --header-padding: 8px 12px;
+  --header-font-size: 0.95rem;
+  --btn-padding: 6px 10px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #0f172a;
+  background: var(--bg-color);
+  background-size: cover;
+  background-position: center;
+  transition: background 0.25s ease, background-image 0.25s ease;
+}
+
+/* header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--header-padding);
+  background: var(--bg-color);
+  color: white;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+header h1 {
+  margin: 0;
+  font-size: 35px;
+  font-weight: 600px;
+}
+.header-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+select,
+input[type="file"],
+.small-btn {
+  padding: var(--btn-padding);
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+
+/* main menu */
+#main-menu {
+  padding: 18px;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.control-btn {
+  padding: var(--btn-padding);
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  background: var(--bg-color);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+.control-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+
+#course-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.course-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-color);
+  color: white;
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+.course-card button {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.course-card button:hover {
+  transform: translateY(-1px);
+}
+
+/* kanban board full-page view */
+.kanban-board {
+  display: none;
+  padding: 18px;
+  min-height: calc(100vh - 60px);
+  background: var(--bg-color);
+  background-attachment: fixed;
+}
+.board-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.back-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+.board-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.kanban {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  padding-top: 6px;
+  overflow-x: auto;
+}
+.column {
+  min-width: 260px;
+  width: 260px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(11, 3, 66, 0.04);
+}
+.column h3 {
+  margin: 0 0 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--bg-color);
+  color: white;
+  text-align: center;
+  font-weight: 700;
+}
+
+.task {
+  background: var(--accent);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  cursor: grab;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.task:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+.task.dragging {
+  opacity: 0.55;
+}
+
+/* Popups (Add / View) */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+.modal {
+  background: white;
+  border-radius: 12px;
+  width: 340px;
+  padding: 16px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.25);
+}
+.modal h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+}
+.close-x {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+  color: #475569;
+}
+.form-row {
+  margin-bottom: 10px;
+}
+input[type="text"],
+input[type="date"],
+input[type="datetime-local"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  font-size: 0.95rem;
+}
+textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+.modal .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+}
+.btn.primary {
+  background: var(--bg-color);
+}
+.btn.delete {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* responsive */
+@media (max-width: 920px) {
+  .kanban {
+    flex-direction: column;
+    align-items: center;
+  }
+  .column {
+    width: 90%;
+    min-width: unset;
+  }
+}

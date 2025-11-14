@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student's Task Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Student's Task Dashboard</h1>
+
+      <div class="header-right">
+        <select
+          id="theme-selector"
+          onchange="changeTheme(this.value)"
+          title="Choose theme"
+        >
+          <option value="default">Default</option>
+          <option value="mint">Mint</option>
+          <option value="peach">Peach</option>
+          <option value="lavender">Lavender</option>
+          <option value="sky">Sky</option>
+          <option value="rose">Rose</option>
+          <option value="sand">Sand</option>
+        </select>
+
+        <label
+          style="
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+          "
+        >
+          Upload background
+          <input
+            id="bgFile"
+            type="file"
+            accept="image/*"
+            onchange="handleBgUpload(event)"
+            style="display: none"
+          />
+        </label>
+
+        <button class="small-btn" onclick="removeBg()">
+          Remove Background
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN MENU -->
+    <div id="main-menu" style="padding: 20px; text-align: center">
+      <div class="controls">
+        <button class="control-btn" onclick="addCourse()">+ Add Course</button>
+      </div>
+
+      <div id="course-buttons" style="margin-top: 12px"></div>
+      <div style="margin-top: 12px; color: rgba(0, 0, 0, 0.45)">
+        Click a course to open its own task board
+      </div>
+    </div>
+
+    <!-- ADD TASK POPUP -->
+    <div id="addTaskOverlay" class="overlay">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="close-x" title="Close" onclick="closeAddPopup()">
+          ✕
+        </button>
+        <h3>Add Task</h3>
+        <div class="form-row">
+          <label>Task name</label>
+          <input id="input-task-name" type="text" />
+        </div>
+        <div class="form-row">
+          <label>Task type</label>
+          <select id="input-task-type">
+            <option>Individual</option>
+            <option>Group</option>
+            <option>Partner</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Priority</label>
+          <select id="input-priority">
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Date given</label>
+          <input id="input-date-given" type="date" />
+        </div>
+        <div class="form-row">
+          <label>Deadline (date & time)</label>
+          <input id="input-deadline" type="datetime-local" />
+        </div>
+        <div class="form-row">
+          <label>Notes</label>
+          <textarea id="input-notes" placeholder="Optional notes..."></textarea>
+        </div>
+        <div class="actions" style="margin-top: 8px">
+          <button class="btn primary" onclick="confirmAddTask()">
+            Add Task
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW / EDIT TASK POPUP -->
+    <div id="viewTaskOverlay" class="overlay">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="close-x" title="Close" onclick="closeViewPopup()">
+          ✕
+        </button>
+        <h3>Task Details</h3>
+        <div class="form-row">
+          <label>Task name</label>
+          <input id="edit-task-name" type="text" />
+        </div>
+        <div class="form-row">
+          <label>Task type</label>
+          <select id="edit-task-type">
+            <option>Individual</option>
+            <option>Group</option>
+            <option>Partner</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Priority</label>
+          <select id="edit-priority">
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Date given</label>
+          <input id="edit-date-given" type="date" />
+        </div>
+        <div class="form-row">
+          <label>Deadline</label>
+          <input id="edit-deadline" type="datetime-local" />
+        </div>
+        <div class="form-row">
+          <label>Notes</label>
+          <textarea id="edit-notes"></textarea>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end">
+          <button
+            class="btn delete"
+            id="deleteTaskBtn"
+            onclick="deleteCurrentTask()"
+          >
+            Delete
+          </button>
+          <button class="btn primary" onclick="saveTaskEdits()">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
